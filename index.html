@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RiskOps Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Risk management platform</p>
+          <h1>RiskOps Console</h1>
+          <p class="hero-copy">
+            Track enterprise risks, incidents, and control effectiveness from a
+            single operating view.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="export-json" class="ghost">Export snapshot</button>
+          <button id="reset-demo" class="primary">Reset demo data</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Executive view</p>
+              <h2>Portfolio health</h2>
+            </div>
+            <p class="panel-description">
+              Monitor aggregate exposure, open incidents, and pending actions.
+            </p>
+          </div>
+          <div id="kpi-grid" class="kpi-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Risk analytics</p>
+              <h2>Likelihood / impact heatmap</h2>
+            </div>
+            <p class="panel-description">
+              Each cell shows how many risks sit at the same exposure level.
+            </p>
+          </div>
+          <div id="heatmap" class="heatmap-grid" aria-label="Risk heatmap"></div>
+        </section>
+
+        <div class="split-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Risk register</p>
+                <h2>Core risks</h2>
+              </div>
+              <p class="panel-description">
+                Filter active risks and update treatment progress.
+              </p>
+            </div>
+
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Search</span>
+                <input
+                  id="risk-search"
+                  type="search"
+                  placeholder="Search title or owner"
+                />
+              </label>
+              <label class="field compact">
+                <span>Status</span>
+                <select id="risk-status-filter">
+                  <option value="all">All statuses</option>
+                </select>
+              </label>
+              <label class="field compact">
+                <span>Category</span>
+                <select id="risk-category-filter">
+                  <option value="all">All categories</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Risk</th>
+                    <th>Owner</th>
+                    <th>Exposure</th>
+                    <th>Status</th>
+                    <th>Due</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="risk-table-body"></tbody>
+              </table>
+            </div>
+
+            <form id="risk-form" class="form-grid">
+              <h3>Add risk</h3>
+              <label class="field">
+                <span>Title</span>
+                <input name="title" type="text" required />
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <input name="category" type="text" placeholder="Cyber, Vendor" required />
+              </label>
+              <label class="field">
+                <span>Owner</span>
+                <input name="owner" type="text" required />
+              </label>
+              <label class="field">
+                <span>Likelihood (1-5)</span>
+                <input name="likelihood" type="number" min="1" max="5" required />
+              </label>
+              <label class="field">
+                <span>Impact (1-5)</span>
+                <input name="impact" type="number" min="1" max="5" required />
+              </label>
+              <label class="field">
+                <span>Mitigation plan</span>
+                <input name="mitigation" type="text" required />
+              </label>
+              <label class="field">
+                <span>Target date</span>
+                <input name="dueDate" type="date" required />
+              </label>
+              <button type="submit" class="primary">Add risk</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Incident command</p>
+                <h2>Live incidents</h2>
+              </div>
+              <p class="panel-description">
+                Escalate events and align them to linked risks.
+              </p>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Incident</th>
+                    <th>Severity</th>
+                    <th>Linked risk</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="incident-table-body"></tbody>
+              </table>
+            </div>
+
+            <form id="incident-form" class="form-grid">
+              <h3>Log incident</h3>
+              <label class="field">
+                <span>Title</span>
+                <input name="title" type="text" required />
+              </label>
+              <label class="field">
+                <span>Severity</span>
+                <select name="severity" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Owner</span>
+                <input name="owner" type="text" required />
+              </label>
+              <label class="field">
+                <span>Linked risk</span>
+                <select id="incident-risk-link" name="riskId"></select>
+              </label>
+              <label class="field full-width">
+                <span>Summary</span>
+                <input name="summary" type="text" required />
+              </label>
+              <button type="submit" class="primary">Log incident</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Control assurance</p>
+              <h2>Controls library</h2>
+            </div>
+            <p class="panel-description">
+              Maintain active controls and schedule the next review cadence.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Control</th>
+                  <th>Framework</th>
+                  <th>Owner</th>
+                  <th>Effectiveness</th>
+                  <th>Next review</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="control-table-body"></tbody>
+            </table>
+          </div>
+
+          <form id="control-form" class="form-grid">
+            <h3>Add control</h3>
+            <label class="field">
+              <span>Name</span>
+              <input name="name" type="text" required />
+            </label>
+            <label class="field">
+              <span>Framework</span>
+              <input name="framework" type="text" placeholder="ISO 27001" required />
+            </label>
+            <label class="field">
+              <span>Owner</span>
+              <input name="owner" type="text" required />
+            </label>
+            <label class="field">
+              <span>Effectiveness</span>
+              <select name="effectiveness" required>
+                <option value="Strong">Strong</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Weak">Weak</option>
+              </select>
+            </label>
+            <label class="field full-width">
+              <span>Next review date</span>
+              <input name="nextReview" type="date" required />
+            </label>
+            <button type="submit" class="primary">Add control</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
