@@ -15,7 +15,7 @@ export API_BASE_URL="https://api.example.com"
 export API_KEY="your-api-key"
 export API_RESOURCE_PATH="/status"
 
-python src/example_app.py
+python3 src/example_app.py
 ```
 
 `API_KEY`는 선택 사항이며, 값이 있으면 `Authorization: Bearer <API_KEY>` 헤더로 전송됩니다.
@@ -35,5 +35,5 @@ print(response.data)
 ## 테스트
 
 ```bash
-python -m unittest discover
+python3 -m unittest discover
 ```
